@@ -1,0 +1,119 @@
+/* Algemeen */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: white;
+    color: #333;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Header en menu */
+header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    width: 70px;
+}
+
+header ul {
+    display: flex;
+    gap: 20px;
+    padding: 0;
+}
+
+header li {
+    list-style: none;
+}
+
+header a {
+    color: #333;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+header a:hover {
+    color: blue;
+}
+
+#menu-btn {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+}
+
+/* Blokken met tekst */
+.blok {
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    max-width: 850px;
+}
+
+.foto {
+    width: 250px;
+    border-radius: 20px;
+}
+
+#welkom {
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    border: 1px solid black;
+    padding: 10px;
+    margin-top: 40px;
+}
+
+/* Dark mode */
+body.dark {
+    background-color: #181a1f;
+    color: #e6e6e6;
+}
+
+body.dark header a {
+    color: #e6e6e6;
+}
+
+body.dark a {
+    color: #7ab7ff;
+}
+
+body.dark .blok,
+body.dark footer {
+    border-color: #555;
+}
+
+body.dark #menu-btn {
+    color: #e6e6e6;
+}
+
+/* Telefoon */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    #menu-btn {
+        display: block;
+    }
+
+    header ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header ul.open {
+        display: flex;
+    }
+}

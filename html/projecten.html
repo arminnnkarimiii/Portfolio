@@ -4,77 +4,34 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projecten - Mijn Portfolio</title>
-    <link rel="stylesheet" href="../css/projecten.css">
-    <style>
-        :root {
-            color-scheme: light;
-        }
-
-        html.dark {
-            color-scheme: dark;
-            background: #111;
-            color: #eee;
-        }
-    </style>
-    <script src="../js/index.js" defer></script>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <header>
-        <div class="logo-container">
-            <img class="logo" src="../images/logo.png" alt="logo">
-        </div>
-        <nav>
-            <button id="menu-btn">&#9776;</button>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="projecten.html" class="active">Projecten</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="vaardigheden.html">Vaardigheden</a></li>
-            </ul>
-        </nav>
+        <img class="logo" src="../images/logo.png" alt="logo">
+        <button id="menu-btn">&#9776;</button>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projecten.html">Projecten</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="vaardigheden.html">Vaardigheden</a></li>
+        </ul>
     </header>
 
-    <main>
-        <button id="theme-btn">Light</button>
-        <h1 class="page-title">Mijn Projecten</h1>
+    <button id="theme-btn">Light / Dark</button>
 
-        <div class="project-row">
-            <div class="projectpics">
-                <img class="project1" src="../images/project1.png" alt="Project 1">
-            </div>
-            <p class="project-descriptie">Dit is mijn eerste project die BearBox heet, ik heb het gemaakt met behulp van Claude en het maken ervan duurde in totaal 3 weken, het is een 3D Fashion editing software en het is momenteel functioneel. Dit is het begin van iets groots.</p>
-        </div>
+    <h1>Mijn Projecten</h1>
 
-        <div class="projects-grid">
-        </div>
-    </main>
+    <div class="blok">
+        <img src="../images/project1.png" alt="Project 1">
+        <p>Dit is mijn eerste project die BearBox heet, ik heb het gemaakt met behulp van Claude en het maken ervan duurde in totaal 3 weken, het is een 3D Fashion editing software en het is momenteel functioneel. Dit is het begin van iets groots.</p>
+    </div>
 
     <footer>
-        <div class="footer-links">
-            <a href="contact.html">Contact</a>
-        </div>
-        <p class="copyright">Copyright &copy; 2026 Jouw Naam</p>
+        <a href="contact.html">Contact</a>
+        <p>Copyright &copy; 2026 Armin's Portfolio</p>
     </footer>
 
-    <script>
-        const btn = document.getElementById("theme-btn");
-        const root = document.documentElement;
-
-        function syncLabel() {
-            btn.textContent = root.classList.contains("dark") ? "Dark" : "Light";
-        }
-
-        if (localStorage.theme === "dark") {
-            root.classList.add("dark");
-        }
-
-        syncLabel();
-
-        btn.addEventListener("click", () => {
-            const isDark = root.classList.toggle("dark");
-            localStorage.theme = isDark ? "dark" : "light";
-            syncLabel();
-        });
-    </script>
+    <script src="../js/index.js"></script>
 </body>
 </html>
