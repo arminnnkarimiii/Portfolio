@@ -1,89 +1,135 @@
-
-!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mijn Portfolio</title>
     <link rel="stylesheet" href="../css/portfolio.css">
+    <script src="../js/index.js" defer></script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+      html.dark {
+          color-scheme: dark;
+          background: #111;
+          color: #eee;
+      }
+
+        header {
+            display: flex;
+            flex-direction: row;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 1168px) {
+          header {
+              font-size: 16px;
+          }
+        }
+    </style>
 </head>
-
-
 <body>
-<header>
-    <div class="logo-container">
-        <img class="logo" src="../images/logo.png" alt="logo">
-    </div>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projecten.html">Projecten</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="vaardigheden.html">Vaardigheden</a></li>
-    </ul>
-    
-</header>
-
-
-<main>
-    <div class="armin-container">
-        <img class="armin" src="../images/armin.jpg" alt="Armin's Foto">
-    </div>
-
-    <div class="heading">
-        <h1>Armin's Portfolio</h1>
-    <p>Hallo! Ik ben Armin, een enthousiaste ontwikkelaar. Ik ben 18 jaar oud en studeer momenteel Software Development. Mijn droom in de toekomst is een grote innovater in de tech wereld te worden. En met behulp daarmee mijn droomleven bouwen. Mijn vaardigheden omvatten momenteel HTML, CSS, en een stukje Python. Ik ben meer een backend persoon, ik heb al een stuk ervaring met platformen zoals SupaBase en Firebase. Mijn ultieme droom is een baan hebben voor mezelf of bedrijf maar in ieder geval remote zodat ik van de wereld om mij heen kan genieten inplaats van in een office.</p>
-    </div>
-
-    <div class="triplebox">
-        <div class="projecten">
-            <a href="../html/projecten.html">
-            <h1>Mijn Projecten</h1>
-           Op deze pagina kunt u mijn projecten bekijken.
-            </a>
+    <header>
+        <div class="logo-container">
+            <img class="logo" src="../images/logo.png" alt="logo">
         </div>
-       
-        <div class="vaardigheden">
-            <a href="../html/vaardigheden.html">
-            <h1>Mijn Vaardigheden</h1>
-            <a>Mijn vaardigheden zijn HTML, CSS, en Python. Ik ben bezig met het verbeteren van mijn vaardigheden in deze talen.</a>
+        <button id="menu-btn">&#9776;</button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projecten.html">Projecten</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="vaardigheden.html">Vaardigheden</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <dialog id="cookies">
+            We use cookies.
+            <button onclick="document.cookie='cookies=ja; max-age=31536000; path=/';cookies.close()">Accept</button>
+        </dialog>
+
+        <button id="theme-btn">Light</button>
+
+        <div class="armin-container">
+            <img class="armin" src="../images/armin.jpg" alt="Armin's Foto">
         </div>
-        <div class="dankjewel">
-            <h1>Dankjewel</h1>
-            <a>Dankjewel voor het bezoeken van mijn portfolio. Ik hoop dat u een goed beeld heeft gekregen van wie ik ben en wat ik kan.</a>
+
+        <div class="heading">
+            <p id="welkom"></p>
+            <p id="countdown"></p>
+            <h1>Armin's Portfolio</h1>
+            <p>Hallo! Ik ben Armin, een enthousiaste ontwikkelaar. Ik ben 18 jaar oud en studeer momenteel Software Development. Mijn droom in de toekomst is een grote innovater in de tech wereld te worden. En met behulp daarmee mijn droomleven bouwen. Mijn vaardigheden omvatten momenteel HTML, CSS, en een stukje Python. Ik ben meer een backend persoon, ik heb al een stuk ervaring met platformen zoals SupaBase en Firebase. Mijn ultieme droom is een baan hebben voor mezelf of bedrijf maar in ieder geval remote zodat ik van de wereld om mij heen kan genieten inplaats van in een office.</p>
         </div>
-    </div>
-</main>
 
+        <div class="triplebox">
+            <div class="projecten">
+                <a href="../html/projecten.html">
+                    <h1>Mijn Projecten</h1>
+                    Op deze pagina kunt u mijn projecten bekijken.
+                </a>
+            </div>
 
-<footer>
-    <div class="footer-links">
-        <a href="../contact.html">Contact</a>
-        <a href="../overons.html">Over ons</a>
-    </div>
-    <p class="copyright">Copyright &copy; 2026 Armin's Portfolio</p>
-</footer>
+            <div class="vaardigheden">
+                <a href="../html/vaardigheden.html">
+                    <h1>Mijn Vaardigheden</h1>
+                    <a>Mijn vaardigheden zijn HTML, CSS, en Python. Ik ben bezig met het verbeteren van mijn vaardigheden in deze talen.</a>
+                </a>
+            </div>
 
+            <div class="dankjewel">
+                <h1>Dankjewel</h1>
+                <a>Dankjewel voor het bezoeken van mijn portfolio. Ik hoop dat u een goed beeld heeft gekregen van wie ik ben en wat ik kan.</a>
+            </div>
+        </div>
+    </main>
 
+    <footer>
+        <div class="footer-links">
+            <a href="contact.html">Contact</a>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Armin's Portfolio</p>
+    </footer>
+
+    <script>
+        if (!document.cookie.includes("cookies=ja")) {
+            cookies.show();
+        }
+
+        var btn = document.getElementById("theme-btn");
+        var root = document.documentElement;
+
+        function syncLabel() {
+            if (root.classList.contains("dark")) {
+                btn.textContent = "Dark";
+            } else {
+                btn.textContent = "Light";
+            }
+        }
+
+        if (localStorage.theme == "dark") {
+            root.classList.add("dark");
+        }
+
+        syncLabel();
+
+        btn.addEventListener("click", function() {
+            var isDark = root.classList.toggle("dark");
+            if (isDark) {
+                localStorage.theme = "dark";
+            } else {
+                localStorage.theme = "light";
+            }
+            syncLabel();
+        });
+    </script>
 </body>
 </html>
-<style>
-    header{
-        display: flex;
-        flex-direction: row;
-        font-size: 18px;
-        background-color: red;
-    }
-    @media (max-width: 768px) {
-        header {
-            flex-direction: column;
-            align-items: center;
-             background-color: blue;
-
-        }
-    }
-      @media (max-width: 1168px) {
-        header {
-            font-size: 16px;
-        }
-    }
-</style>

@@ -1,4 +1,4 @@
-.armin-container .armin {
+﻿.armin-container .armin {
     width: 300px;
     height: 300px;
     object-fit: cover;
@@ -14,29 +14,30 @@ header {
     gap: 40px;
     padding: 10px 40px;
     margin-bottom: 20px;
-    font-family: open sans, sans-serif;  
+    font-family: open sans, sans-serif;
 }
 
 .logo-container .logo {
-    width: 70px;
-    height: 65px;
+  width: 70px;
+  height: 65px;
 }
 
 ul {
     display: flex;
     gap: 25px;
-    margin: 0;
-    padding: 0;
+    margin: 0px;
+    padding: 0px;
     font-family: open sans, sans-serif;
 }
 
 li {
     list-style: none;
+    list-style-type: none;
 }
 
 li a {
     text-decoration: none;
-    color: #333;
+    color: #333333;
     font-weight: bold;
     font-size: 18px;
     font-family: open sans, sans-serif;
@@ -47,7 +48,7 @@ li a:hover {
 }
 
 .heading {
-    border: 2px solid #000;
+    border: 2px solid black;
     border-radius: 20px;
     width: 850px;
     margin-top: -250px;
@@ -63,18 +64,22 @@ li a:hover {
 }
 
 .triplebox > div {
-    width: 100%;
-    background-color: #f9f9f9;
-    border: 1px solid #e0e0e0;
-    border-radius: 15px;
-    padding: 25px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  padding-top: 25px;
+  padding-bottom: 25px;
+  padding-left: 25px;
+  padding-right: 25px;
 }
 
 .triplebox h1 {
-    font-size: 20px;
-    margin-top: 0;
-    margin-bottom: 12px;
-    color: #222;
+  font-size: 20px;
+  margin-top: 0px;
+  margin-bottom: 12px;
+  color: #222222;
 }
 
 .vaardigheden h1:hover {
@@ -94,7 +99,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    border: 1px solid #000;
+    border: 1px solid black;
     padding: 10px;
     margin-top: 50px;
     font-family: open sans, sans-serif;
@@ -108,7 +113,7 @@ footer {
 
 .footer-links a {
     text-decoration: none;
-    color: #000;
+    color: #000000;
     font-family: open sans, sans-serif;
 }
 
@@ -116,3 +121,141 @@ footer {
     margin: 0;
     font-family: open sans, sans-serif;
 }
+
+
+html.dark body {
+    background: #181a1f;
+    color: #e6e6e6;
+}
+
+html.dark li a {
+    color: #e6e6e6;
+}
+
+html.dark li a:hover {
+    color: #7ab7ff;
+}
+
+html.dark h1, html.dark h2 {
+    color: #f0f0f0;
+}
+
+html.dark p {
+    color: #b8bcc6;
+}
+
+html.dark footer {
+    border-color: #3a3f4b;
+}
+
+html.dark .footer-links a {
+    color: #7ab7ff;
+}
+
+html.dark #theme-btn {
+  background: #2a2e38;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4b;
+}
+html.dark .heading {
+    border-color: #3a3f4b;
+}
+
+html.dark .triplebox > div {
+    background-color: #202329;
+    border-color: #3a3f4b;
+}
+
+html.dark .triplebox h1,
+html.dark .triplebox a {
+    color: #e6e6e6;
+}
+
+.armin-container {
+    float: right;
+}
+
+.armin-container .armin {
+    margin-left: 0px;
+    margin-top: 0px;
+}
+
+.heading {
+    margin-top: 0px;
+    max-width: 850px;
+    width: auto;
+}
+
+.triplebox {
+    clear: both;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .armin-container {
+        float: none;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .triplebox {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .armin-container .armin {
+        width: 200px;
+        height: 200px;
+    }
+
+    .heading {
+        padding: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+#menu-btn {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+html.dark #menu-btn {
+    color: #e6e6e6;
+}
+
+#welkom {
+    font-weight: bold;
+    margin-top: 0px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  #menu-btn {
+    display: block;
+    }
