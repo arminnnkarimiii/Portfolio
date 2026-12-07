@@ -4,41 +4,146 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact - Mijn Portfolio</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/contact.css">
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+      html.dark {
+          color-scheme: dark;
+          background: #181a1f;
+          color: #e6e6e6;
+      }
+
+        html.dark body {
+            background: #181a1f;
+            background-color: #181a1f;
+        }
+
+        html.dark a {
+            color: #7ab7ff;
+        }
+
+        html.dark header {
+            background: #202329;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 900px) {
+          header {
+              flex-direction: column;
+              align-items: center;
+              text-align: center;
+          }
+
+          nav ul {
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 10px;
+              padding: 0px;
+          }
+
+          main {
+              padding: 0 20px;
+          }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            nav ul li {
+                display: block;
+            }
+
+            .contact-img {
+                width: 100%;
+            }
+
+            #theme-btn {
+                width: 100%;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+    </style>
+    <script src="../js/index.js" defer></script>
 </head>
 <body>
     <header>
-        <img class="logo" src="../images/logo.png" alt="logo">
-        <button id="menu-btn">&#9776;</button>
-        <ul id="menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projecten.html">Projecten</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="vaardigheden.html">Vaardigheden</a></li>
-        </ul>
+        <div class="logo-container">
+            <img class="logo" src="../images/logo.png" alt="logo">
+        </div>
+        <nav>
+            <button id="menu-btn">&#9776;</button>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projecten.html">Projecten</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="vaardigheden.html">Vaardigheden</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <button id="theme-btn">Light / Dark</button>
-
-    <div class="blok">
+    <main>
+        <button id="theme-btn">Light</button>
         <h1>Contactpagina</h1>
-        <p>U kunt met behulp van deze bronnen contact met mij opnemen!</p>
-        <ol>
-            <li><a href="https://nl.linkedin.com/in/armin-karimi-0013883b2">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/armin.08k/">Instagram</a></li>
-            <li><a href="https://github.com/ictarmin">GitHub</a></li>
-            <li>Telefoon: +31 6 39010933</li>
-            <li>E-Mail: arminkarimi1020@gmail.com</li>
-        </ol>
-    </div>
+        <p>U kunt met behulp van deze bronnen contact met mij opleggen!</p>
+        <div class="bronnen">
+            <ol>
+                <li><a href="https://nl.linkedin.com/in/armin-karimi-0013883b2">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/armin.08k/">Instagram</a></li>
+                <li><a href="https://github.com/ictarmin">GitHub</a></li>
+                <li><p>Telefoon: +31 6 39010933</p></li>
+                <li><p>E-Mail: arminkarimi1020@gmail.com</p></li>
+            </ol>
+        </div>
+    </main>
 
-    <img class="foto" src="../images/contact.avif" alt="Contact afbeelding">
+    <img class="contact-img" src="../images/contact.avif" alt="Contact afbeelding">
 
     <footer>
-        <a href="contact.html">Contact</a>
-        <p>Copyright &copy; 2026 Armin's Portfolio</p>
+        <div class="footer-links">
+            <a href="contact.html">Contact</a>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Jouw Naam</p>
     </footer>
 
-    <script src="../js/index.js"></script>
+    <script>
+        var btn = document.getElementById("theme-btn");
+        var root = document.documentElement;
+
+        function syncLabel() {
+            if (root.classList.contains("dark")) {
+                btn.textContent = "Dark";
+            } else {
+                btn.textContent = "Light";
+            }
+        }
+
+        if (localStorage.theme == "dark") {
+            root.classList.add("dark");
+        }
+
+        syncLabel();
+
+        btn.addEventListener("click", function() {
+            var isDark = root.classList.toggle("dark");
+            if (isDark) {
+                localStorage.theme = "dark";
+            } else {
+                localStorage.theme = "light";
+            }
+            syncLabel();
+        });
+    </script>
 </body>
 </html>

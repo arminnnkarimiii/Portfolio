@@ -1,7 +1,7 @@
 # Feedback klasgenoot
 
-**Getest door: Appie
-**Datum: Vrijdag
+Getest door: Appie
+Datum: Vrijdag
 
 ## Wat ging goed?
 
@@ -19,4 +19,4 @@
 
 ## Wat ik ga verbeteren:
 
-- al deze fouten gaan verbetert worden
+- al deze fouten gaan verbetert worden bijv ik moest meer aandacht besteden aan mediaquery maar ik had weinig tijd.
